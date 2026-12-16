@@ -1,0 +1,131 @@
+version: "v0.4"
+
+project:
+  name: "Countable partition ordinals for triangles (Erdős 592)"
+  description: >-
+    For countable β, classify when every two-colouring of the pairs of ω^β
+    contains a red set of order type ω^β or a blue triangle. The result
+    includes β = 0, 1, 2. All other positive cases have β = ω^γ, where the
+    expanded Cantor normal form of γ has one or two terms, or exactly three
+    terms each equal to 1 or an epsilon number.
+  authors: ["JoaFoschiatti"]
+  responsible_maintainers: ["JoaFoschiatti"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO", "math.CO"]
+  msc2020: ["03E02", "05D10", "03B35"]
+
+sources:
+  - title: "A classification of countable partition ordinals for triangles"
+    type: original-proof
+    relationship: other
+    location: "https://github.com/JoaFoschiatti/erdos-592-lean/blob/b6c438f492801be37ade1e77672deb34932993a9/english/partition-ordinals.pdf"
+    note: >-
+      Companion research draft for the original Lean development. This project
+      ports the proof of the classification to Lean's module system. No claim
+      of publication priority or independent human verification is made.
+  - title: "Some problems on finite and infinite graphs"
+    authors: ["Paul Erdős"]
+    type: paper
+    id: "https://doi.org/10.1090/conm/065/891250"
+    location: "Contemporary Mathematics 65 (1987), pp. 223–228, problem 1"
+    relationship: background
+    note: "The countable interpretation follows the question in Formal Conjectures."
+  - title: "Erdős Problem 592"
+    authors: ["Thomas F. Bloom"]
+    type: web discussion
+    id: "https://www.erdosproblems.com/592"
+    relationship: background
+  - title: "Formal Conjectures, Erdős 592 and OrdinalCardinalRamsey"
+    type: other
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e7cc25ef7907e85531f9d50f775cf9f341359c46/FormalConjectures/ErdosProblems/592.lean"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/e7cc25ef7907e85531f9d50f775cf9f341359c46/FormalConjecturesForMathlib/SetTheory/Cardinal/SimpleGraph.lean"
+    relationship: other
+    license: "Apache-2.0"
+    note: "Source for the exact graph predicate and theorem signature. The answer is supplied here."
+  - title: "Pinning countable ordinals"
+    authors: ["Fred Galvin", "Jean A. Larson"]
+    type: paper
+    id: "https://doi.org/10.4064/fm-82-4-357-361"
+    relationship: background
+    note: "Restriction on exponents at least three."
+  - title: "Countable partition ordinals"
+    authors: ["René Schipperus"]
+    type: paper
+    id: "https://doi.org/10.1016/j.apal.2009.12.007"
+    location: "Annals of Pure and Applied Logic 161 (2010), 1195–1215, Theorems 28 and 29"
+    relationship: background
+    note: "Positive results for one and two terms, and the exclusion of four or more terms. His β is our γ."
+  - title: "Research notes on Erdős 592"
+    authors: ["Plasma AI"]
+    type: web discussion
+    id: "https://erdosproblems.ai/wiki/problems/set_theory/E0592"
+    relationship: background
+    note: "Successor-tree model, Builder strategy, three-game construction and pattern obstructions. See the companion draft for specific pages."
+  - title: "Ordinal Ramsey Theory for ω^(ω^2) — Lean 4 Proofs of Erdős Problems 118 and 591"
+    authors: ["Ali Uyar"]
+    type: other
+    id: "https://aliuyar.dev/math/ordinal-ramsey-erdos-118-591-lean4/"
+    relationship: background
+    note: "Earlier formal work on a special case, used for the successor model."
+
+related_formalizations:
+  - id: "https://github.com/JoaFoschiatti/erdos-592-lean/tree/b6c438f492801be37ade1e77672deb34932993a9"
+    relationship: adapts
+    note: "Original Lean 4.34.1 proof, companion paper and verification material. This snapshot contains the substantive proof, with a new Lake build and a separate Challenge."
+  - id: "https://aliuyar.dev/math/ordinal-ramsey-erdos-118-591-lean4/"
+    relationship: other
+    note: "Related special case. No theorem from that project is imported."
+
+status:
+  scope: >-
+    One equivalence for all countable exponents in any Lean universe. The
+    statement does not assert an uncountable analogue or optimality of the
+    auxiliary finite bound. The only deliberate proof hole is in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Literature search, mathematical arguments in both directions,
+        C++17 and Python candidate generation, Lean formalization, testing,
+        manuscript, module migration and packaging.
+      prompting_notes: >-
+        The human selected the problem, requested a solution and independent
+        checking, and directed the preparation of a local submission package.
+  notes: >-
+    JoaFoschiatti is listed in the project-author field as the human
+    project lead and maintainer. He selected the problem, arranged external
+    feedback and authorized this preparation. The mathematical arguments,
+    draft, proof code and port were produced by the agent. No independent
+    mathematical verification by the project lead is claimed.
+
+fidelity:
+  divergences: >-
+    No known change to the mathematical statement in Formal Conjectures.
+    The answer is explicit in both modules. The inherited order on the red
+    clique matters, whereas the blue clique is constrained by cardinality.
+    The original historical question is interpreted for countable exponents.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    An external AI-assisted check of the earlier b6c438f version reported
+    agreement with the Formal Conjectures signature and the three standard
+    axioms. Its report does not cover this port. The manuscript has not
+    undergone human peer review.
+
+alignment:
+  namespace: "Erdos592"
+  statements:
+    - source: "Formal Conjectures, Erdős #592"
+      lean: "Erdos592.erdos_592"
+      module: "Solution"
+      status: "local verification in progress"
+      note: "The compiled Challenge fixes both the graph predicate and the proposed answer."
