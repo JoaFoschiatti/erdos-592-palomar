@@ -15,6 +15,16 @@ comprueba el tipo de cada término y las reducciones de naturales.
 -/
 open Lean Elab Command
 namespace Particion592.Nucleo.Generar
+
+/-- A clause and its derivation from a fixed bank. Packing both fields lets
+the exporter share a single resolution tree per chain. -/
+structure Derived (s : Banco) where
+  clause : Nat
+  evidence : Sigue s clause
+
+def resolveDerived (s : Banco) (i : Nat) (a b : Derived s) : Derived s :=
+  ⟨resolver i a.clause b.clause, paso s i a.clause b.clause a.evidence b.evidence⟩
+
 meta section
 def literalMascara : Entrada Nat := do
   let n ← breve
@@ -35,12 +45,7 @@ structure Paso where
   demo : Expr
   deriving Inhabited
 
-def eslabon (s : Expr) (a b : Paso) (i : Nat) : Paso :=
-  let j := mkRawNatLit i
-  ⟨mkApp3 (mkConst ``resolver) j a.valor b.valor,
-    mkApp6 (mkConst ``paso) s j a.valor b.valor a.demo b.demo⟩
-
-def justificacion (s : Expr) (p : Array Paso) : Entrada (Nat × Expr) := do
+def justificacion (s : Expr) (p : Array Expr) : Entrada (Nat × Expr) := do
   let c ← literalMascara
   let t ← breve
   if t=0 then return (c,mkApp2 (mkConst ``origen) s (← pqt))
@@ -48,8 +53,9 @@ def justificacion (s : Expr) (p : Array Paso) : Entrada (Nat × Expr) := do
   for _ in [:t-1] do
     let b := p[← breve]!
     let l ← breve
-    a := if l%2=0 then eslabon s b a (l/2) else eslabon s a b (l/2)
-  return (c,a.demo)
+    let step := mkApp2 (mkConst ``resolveDerived) s (mkRawNatLit (l/2))
+    a := if l%2=0 then mkApp2 step b a else mkApp2 step a b
+  return (c,mkApp2 (mkConst ``Derived.evidence) s a)
 
 def emitir (s : Name) (destino : Name) (path : String) : CoreM Unit := do
   let bytes ← IO.FS.readBinFile path
@@ -64,7 +70,7 @@ def emitir (s : Name) (destino : Name) (path : String) : CoreM Unit := do
     let x := numeral c
     let tipo := mkApp2 (mkConst ``Sigue) T x
     addDecl (.thmDecl { name:=nom,levelParams:=[],type:=tipo,value:=e })
-    p := p.push ⟨x,mkConst nom⟩
+    p := p.push (mkApp3 (mkConst ``Derived.mk) T x (mkConst nom))
   if t.2 != bytes.size then throwError "Longitud de la prueba incorrecta"
 
 elab "#certificar_cadenas " s:ident dst:ident f:str : command => do
