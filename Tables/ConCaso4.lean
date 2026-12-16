@@ -25,7 +25,7 @@ noncomputable def universal : Mundo := completar baseL bancosL [pg8extra,pg9extr
 private theorem pronto : Muerto universal := muerto (by decide +kernel)
 
 private theorem verificados : Acredita (Excepcion universal columnas) conjuntoP :=
-  (acreditar (acreditar (acreditar (pg8Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (pg9Verificado pronto ⟨rfl,rfl,rfl,rfl⟩)) (acreditar (pg10Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (pg11Verificado pronto ⟨rfl,rfl,rfl,rfl⟩))) (acreditar (acreditar (pg12Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (pg13Verificado pronto ⟨rfl,rfl,rfl,rfl⟩)) (acreditar (pg14Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (acreditar (pg15Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (pg16Verificado pronto ⟨rfl,rfl,rfl,rfl⟩)))))
+  (acreditar (acreditar (acreditar (pg8Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (pg9Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩)) (acreditar (pg10Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (pg11Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩))) (acreditar (acreditar (pg12Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (pg13Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩)) (acreditar (pg14Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (acreditar (pg15Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (pg16Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩)))))
 
 #trasladar conjuntoP condiciones ordenP ".lake/build/certificates/datos/P4.cam" ".lake/build/certificates/datos/R4.perfiles"
 

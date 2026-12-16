@@ -22,7 +22,7 @@ noncomputable def universal : Mundo := completar baseL bancosL [pg15extra,pg16ex
 private theorem pronto : Muerto universal := muerto (by decide +kernel)
 
 private theorem verificados : Acredita (Excepcion universal columnas) conjuntoP :=
-  (acreditar (acreditar (pg15Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (acreditar (pg16Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (pg17Verificado pronto ⟨rfl,rfl,rfl,rfl⟩))) (acreditar (pg18Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (acreditar (pg19Verificado pronto ⟨rfl,rfl,rfl,rfl⟩) (pg20Verificado pronto ⟨rfl,rfl,rfl,rfl⟩))))
+  (acreditar (acreditar (pg15Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (acreditar (pg16Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (pg17Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩))) (acreditar (pg18Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (acreditar (pg19Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (pg20Verificado pronto ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩))))
 
 #trasladar conjuntoP condiciones ordenP ".lake/build/certificates/datos/P10.cam" ".lake/build/certificates/datos/R10.perfiles"
 

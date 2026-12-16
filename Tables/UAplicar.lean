@@ -13,7 +13,7 @@ set_option Elab.async false
 
 noncomputable def todosP : Banco := (Coleccion.rama pg1Banco pg2Banco)
 theorem todosA : Acredita (Excepcion maestro columnas) todosP :=
-  (acreditar (pg1Verificado base_nula ⟨rfl,rfl,rfl,rfl⟩) (pg2Verificado base_nula ⟨rfl,rfl,rfl,rfl⟩))
+  (acreditar (pg1Verificado base_nula ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩) (pg2Verificado base_nula ⟨rfl,rfl,by decide +kernel,by decide +kernel⟩))
 
 noncomputable def caminos : Nat := tomaNumero% ".lake/build/certificates/datos/caminosD.bin"
 

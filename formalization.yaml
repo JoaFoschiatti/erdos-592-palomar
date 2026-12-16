@@ -118,8 +118,10 @@ review:
   notes: >-
     An external AI-assisted check of the earlier b6c438f version reported
     agreement with the Formal Conjectures signature and the three standard
-    axioms. Its report does not cover this port. The manuscript has not
-    undergone human peer review.
+    axioms. Its report does not cover this port. The port compiled locally with
+    Lean 4.37.0 and warnings treated as errors for Solution. The axiom
+    check for Erdos592.erdos_592 returned exactly the three listed
+    axioms. The manuscript has not undergone human peer review.
 
 alignment:
   namespace: "Erdos592"
@@ -127,5 +129,5 @@ alignment:
     - source: "Formal Conjectures, Erdős #592"
       lean: "Erdos592.erdos_592"
       module: "Solution"
-      status: "local verification in progress"
+      status: "proved"
       note: "The compiled Challenge fixes both the graph predicate and the proposed answer."
