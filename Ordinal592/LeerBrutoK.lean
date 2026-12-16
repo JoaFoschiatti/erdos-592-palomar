@@ -14,6 +14,19 @@ verifican las igualdades que se necesitan sobre los numerales leídos.
 -/
 open Lean
 namespace Particion592.Nucleo.Generar
+
+/-- Eight limbs in little-endian order, recombined by a balanced tree.
+The limbs in certificate terms have at most w bits each. All reductions
+are ordinary kernel reductions of bitwise union and left shift. -/
+def pack8 (w a b c d e f g h : Nat) : Nat :=
+  let ab := Nat.lor a (Nat.shiftLeft b w)
+  let cd := Nat.lor c (Nat.shiftLeft d w)
+  let ef := Nat.lor e (Nat.shiftLeft f w)
+  let gh := Nat.lor g (Nat.shiftLeft h w)
+  let left := Nat.lor ab (Nat.shiftLeft cd (2*w))
+  let right := Nat.lor ef (Nat.shiftLeft gh (2*w))
+  Nat.lor left (Nat.shiftLeft right (4*w))
+
 meta section
 abbrev Entrada := StateM (ByteArray × Nat)
 
@@ -39,17 +52,22 @@ def largo : Entrada Nat := do
   set (b,i+n)
   return entero b i n
 
-/-- Encode large witnesses as balanced shifts and bitwise unions.
-The default exporter represents literals in decimal. Keeping individual
-literals small avoids quadratic conversion of multi-megabit numerals. -/
-partial def numeral (n : Nat) : Expr :=
-  if n.log2 < 2048 then mkRawNatLit n else
-    -- Align subtrees so that repeated rows share the same expressions.
-    let k := (n.log2 / 2048 + 1) / 2 * 2048
-    let top := n >>> k
-    let low := n - (top <<< k)
-    let shifted := mkApp2 (mkConst ``Nat.shiftLeft) (numeral top) (mkRawNatLit k)
-    if low == 0 then shifted else mkApp2 (mkConst ``Nat.lor) shifted (numeral low)
+/-- Share the shift tree across groups of eight limbs. A single application
+of pack8 replaces seven explicit binary combinations in the export. The
+leaves stay small for the decimal conversions in leanexport and Comparator. -/
+partial def numeral (n : Nat) : Expr := Id.run do
+  let bits := n.log2
+  if bits < 2048 then return mkRawNatLit n
+  let mut w := 2048
+  while 8*w ≤ bits do w := 8*w
+  let mut args := #[mkRawNatLit w]
+  let mut rest := n
+  for _ in [:8] do
+    let hi := rest >>> w
+    let lo := rest - (hi <<< w)
+    args := args.push (numeral lo)
+    rest := hi
+  return mkAppN (mkConst ``pack8) args
 
 def lit : Entrada Expr := return numeral (← largo)
 def pqt : Entrada Expr := return mkRawNatLit (← breve)
